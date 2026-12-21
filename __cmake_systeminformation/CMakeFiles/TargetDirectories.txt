@@ -1,0 +1,2 @@
+C:/Users/Andrzej/CLionProjects/drip/__cmake_systeminformation/CMakeFiles/edit_cache.dir
+C:/Users/Andrzej/CLionProjects/drip/__cmake_systeminformation/CMakeFiles/rebuild_cache.dir
