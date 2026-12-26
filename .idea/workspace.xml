@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="BackendCodeEditorMiscSettings">
+    <option name="/Default/Environment/Hierarchy/GeneratedFilesCacheKey/Timestamp/@EntryValue" value="85" type="long" />
+    <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
+    <option name="/Default/Housekeeping/GlobalSettingsUpgraded/IsUpgraded/@EntryValue" value="true" type="bool" />
+    <option name="/Default/Housekeeping/LiveTemplatesHousekeeping/HotspotSessionHintIsShown/@EntryValue" value="true" type="bool" />
+    <option name="/Default/Housekeeping/OptionsDialog/SelectedPageId/@EntryValue" value="CppFormatterOtherPage" type="string" />
+    <option name="/Default/RiderDebugger/RiderRestoreDecompile/RestoreDecompileSetting/@EntryValue" value="false" type="bool" />
+  </component>
+  <component name="CMakePresetLoader">{
+  &quot;useNewFormat&quot;: true
+}</component>
+  <component name="CMakeProjectFlavorService">
+    <option name="flavorId" value="CMakePlainProjectFlavor" />
+  </component>
+  <component name="CMakeReloadState">
+    <option name="reloaded" value="true" />
+  </component>
+  <component name="CMakeRunConfigurationManager">
+    <generated>
+      <config projectName="Project" targetName="uninstall" folderName="GLFW3" />
+      <config projectName="Project" targetName="drip_engine" folderName="Libraries" />
+      <config projectName="Project" targetName="glfw" folderName="GLFW3" />
+      <config projectName="Project" targetName="update_mappings" folderName="GLFW3" />
+      <config projectName="Project" targetName="boost_container" folderName="Dependencies" />
+      <config projectName="Project" targetName="drip_app" folderName="Libraries" />
+      <config projectName="Project" targetName="boost_atomic" folderName="Dependencies" />
+      <config projectName="Project" targetName="boost_chrono" folderName="Dependencies" />
+      <config projectName="Project" targetName="boost_optional" folderName="Dependencies" />
+      <config projectName="Project" targetName="boost_assert" folderName="Dependencies" />
+      <config projectName="Project" targetName="boost_date_time" folderName="Dependencies" />
+      <config projectName="Project" targetName="drip_gfx" folderName="Libraries" />
+      <config projectName="Project" targetName="drip_sim" folderName="Libraries" />
+      <config projectName="Project" targetName="drip_common" folderName="Libraries" />
+      <config projectName="Project" targetName="drip_shader" folderName="Shaders" />
+    </generated>
+  </component>
+  <component name="CMakeSettings">
+    <configurations>
+      <configuration PROFILE_NAME="windows-msvc-debug-custom" ENABLED="true" GENERATION_DIR="$PROJECT_DIR$/build/windows-msvc-debug" CONFIG_NAME="Debug" GENERATION_OPTIONS="--preset &quot;windows-msvc-debug&quot;" NO_GENERATOR="true" />
+      <configuration PROFILE_NAME="windows-msvc-release-custom" ENABLED="true" GENERATION_DIR="$PROJECT_DIR$/build/windows-msvc-release" CONFIG_NAME="Release" GENERATION_OPTIONS="--preset &quot;windows-msvc-release&quot;" NO_GENERATOR="true" />
+    </configurations>
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="6a8841da-dbe1-4d4d-8227-70f4b87df464" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/development/PLAN.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/development/PLAN.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/development/tasks/shared-cmake.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/development/tasks/shared-cmake.md" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="CurrentDebugProfile">
+    <option name="debugProfileId" value="d17f1c8e-a01a-4d87-9944-a31f93cb8367" />
+  </component>
+  <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:windows-msvc-release-custom" />
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="CMakeLists.txt" />
+      </list>
+    </option>
+  </component>
+  <component name="FormatOnSaveOptions">
+    <option name="myRunOnSave" value="true" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="dev" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="ROOT_SYNC" value="DONT_SYNC" />
+    <option name="UPDATE_TYPE" value="REBASE" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;a-soltysik&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/a-soltysik/drip.git&quot;,
+    &quot;accountId&quot;: &quot;6fd9b4b6-9550-4bb1-8fad-4bfd88ebbc52&quot;
+  }
+}</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$USER_HOME$/.cache/CPM/fmt/b287/include/fmt/format.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$USER_HOME$/.cache/CPM/json/b88c/include/nlohmann/detail/output/serializer.hpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$USER_HOME$/.cache/CPM/json/b88c/include/nlohmann/json.hpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../VulkanSDK/1.4.341.1/Include/vulkan/vulkan.hpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../VulkanSDK/1.4.341.1/Include/vulkan/vulkan_core.h" root0="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="MacroExpansionManager">
+    <option name="directoryName" value="mhgt9dQH" />
+  </component>
+  <component name="OptimizeOnSaveOptions">
+    <option name="myRunOnSave" value="true" />
+  </component>
+  <component name="ProjectApplicationVersion">
+    <option name="ide" value="CLion" />
+    <option name="majorVersion" value="2025" />
+    <option name="minorVersion" value="3.1" />
+    <option name="productBranch" value="Classic" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1
+}</component>
+  <component name="ProjectId" id="37k3PciPEw9blD1PKxeF6aWnUsw" />
+  <component name="ProjectViewState">
+    <option name="autoscrollFromSource" value="true" />
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;CMake Application.drip.executor&quot;: &quot;Run&quot;,
+    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
+    &quot;Doctest.drip_app_tests.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.RadMigrateCodeStyle&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.west.config.association.type.startup.service&quot;: &quot;true&quot;,
+    &quot;cf.advertisement.text.overridden&quot;: &quot;true&quot;,
+    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;code.cleanup.on.save&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;ctest.advertisement.all.test.configuration.is.created&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;tmp&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Andrzej/CLionProjects/drip&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;org.rust.first.attach.projects&quot;: &quot;true&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;rearrange.code.on.save&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Andrzej\CLionProjects\drip\build\windows-msvc-debug\bin" />
+      <recent name="C:\Users\Andrzej\CLionProjects\drip\src\simulation" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Andrzej\CLionProjects\drip\src\gfx\shader\config" />
+      <recent name="C:\Users\Andrzej\CLionProjects\drip\src\gfx\shader" />
+      <recent name="C:\Users\Andrzej\CLionProjects\drip\src" />
+      <recent name="C:\Users\Andrzej\CLionProjects\drip" />
+      <recent name="C:\Users\Andrzej\CLionProjects\drip\src\app\utils" />
+    </key>
+  </component>
+  <component name="RunManager" selected="CMake Application.drip">
+    <configuration name="drip" type="CMakeRunConfiguration" factoryName="Application" PROGRAM_PARAMS="config.json" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Project" TARGET_NAME="drip" CONFIG_NAME="windows-msvc-debug-custom" RUN_TARGET_PROJECT_NAME="Project" RUN_TARGET_NAME="drip">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="drip_gfx" type="CMakeRunConfiguration" factoryName="Application" folderName="Libraries" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Project" TARGET_NAME="drip_gfx" CONFIG_NAME="windows-msvc-debug-custom">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="All CTest" type="CTestRunConfiguration" factoryName="CTestRun" PROGRAM_PARAMS="--extra-verbose" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" WORKING_DIR="file://$CMakeCurrentLocalGenerationDir$" PASS_PARENT_ENVS_2="true" CONFIG_NAME="windows-msvc-debug-custom" RUN_PATH="$CTestCurrentExecutableName$" EXPLICIT_BUILD_TARGET_NAME="all" TEST_MODE="SUITE_TEST">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+        <option name="BeforeTestRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="CMake Application.drip_gfx" />
+      <item itemvalue="CMake Application.drip" />
+      <item itemvalue="CTest Application.All CTest" />
+    </list>
+  </component>
+  <component name="RustProjectSettings">
+    <option name="toolchainHomeDirectory" value="$USER_HOME$/.cargo/bin" />
+  </component>
+  <component name="SelectedDebugProfileService"><![CDATA[{
+  "profileIdByStamp": [],
+  "modificationCount": 22
+}]]></component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="6a8841da-dbe1-4d4d-8227-70f4b87df464" name="Changes" comment="" />
+      <created>1767433218622</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1767433218622</updated>
+      <workItem from="1767433220054" duration="111000" />
+      <workItem from="1767433340978" duration="11057000" />
+      <workItem from="1767458175712" duration="16188000" />
+      <workItem from="1767521663468" duration="4744000" />
+      <workItem from="1767535586303" duration="2900000" />
+      <workItem from="1767553415955" duration="178000" />
+      <workItem from="1767565099758" duration="1790000" />
+      <workItem from="1767644281524" duration="2645000" />
+      <workItem from="1767688892333" duration="6432000" />
+      <workItem from="1767710366253" duration="12857000" />
+      <workItem from="1767815587443" duration="14017000" />
+      <workItem from="1767900135632" duration="3387000" />
+      <workItem from="1767909931289" duration="4165000" />
+      <workItem from="1767977258062" duration="1098000" />
+      <workItem from="1768088624472" duration="2995000" />
+      <workItem from="1768128126105" duration="6447000" />
+      <workItem from="1768138375662" duration="5669000" />
+      <workItem from="1768166765873" duration="2218000" />
+      <workItem from="1768231296339" duration="7129000" />
+      <workItem from="1768249655571" duration="7770000" />
+      <workItem from="1768329098187" duration="13064000" />
+      <workItem from="1768421146532" duration="6272000" />
+      <workItem from="1768501884226" duration="240000" />
+      <workItem from="1768592834947" duration="9808000" />
+      <workItem from="1768669717033" duration="5696000" />
+      <workItem from="1768728144288" duration="1512000" />
+      <workItem from="1768748987441" duration="2033000" />
+      <workItem from="1768761039710" duration="5332000" />
+      <workItem from="1769012259740" duration="4440000" />
+      <workItem from="1769016863302" duration="5325000" />
+      <workItem from="1769032552803" duration="3634000" />
+      <workItem from="1769365908006" duration="1001000" />
+      <workItem from="1770751715188" duration="189000" />
+      <workItem from="1770752312473" duration="8671000" />
+      <workItem from="1770837046060" duration="5698000" />
+      <workItem from="1770849371387" duration="3713000" />
+      <workItem from="1770925869022" duration="1310000" />
+      <workItem from="1771865877656" duration="964000" />
+      <workItem from="1778269720520" duration="182000" />
+      <workItem from="1778271265846" duration="462000" />
+      <workItem from="1778308271017" duration="2390000" />
+      <workItem from="1778310710466" duration="3128000" />
+      <workItem from="1779728052761" duration="168000" />
+      <workItem from="1779728478668" duration="3490000" />
+      <workItem from="1779905047843" duration="10464000" />
+      <workItem from="1779919449571" duration="183000" />
+      <workItem from="1779988872141" duration="2116000" />
+      <workItem from="1780171544785" duration="4187000" />
+      <workItem from="1780210989119" duration="3123000" />
+      <workItem from="1780235983273" duration="622000" />
+      <workItem from="1781033814785" duration="7774000" />
+      <workItem from="1781345070223" duration="181000" />
+      <workItem from="1781345400809" duration="6338000" />
+      <workItem from="1781451362412" duration="4310000" />
+      <workItem from="1781554045759" duration="224000" />
+      <workItem from="1781554528932" duration="518000" />
+      <workItem from="1784057976492" duration="322000" />
+      <workItem from="1784754025628" duration="638000" />
+      <workItem from="1784756054686" duration="131000" />
+      <workItem from="1784756349702" duration="326000" />
+      <workItem from="1784757070677" duration="159000" />
+      <workItem from="1797789943830" duration="2475000" />
+      <workItem from="1797802547898" duration="5936000" />
+      <workItem from="1797845939055" duration="3906000" />
+      <workItem from="1797859193903" duration="7782000" />
+      <workItem from="1797875362682" duration="653000" />
+      <workItem from="1797889782944" duration="2761000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VCPKGProject">
+    <isAutomaticCheckingOnLaunch value="false" />
+    <isAutomaticFoundErrors value="true" />
+    <isAutomaticReloadCMake value="true" />
+    <isAutomaticBootstrapAfterUpdate value="false" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="master" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>
