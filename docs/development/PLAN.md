@@ -4,9 +4,9 @@
 
 ## Current status
 
-M1.1 implementation and required checks are complete; its evidence is in review.
+M1.1 and M1.2 are delivered and accepted. M1.3 is ready to start.
 
-**First implementation: M1.1.** Build a minimal external Panda consumer against the pinned package, verify the approved Windows and Linux builds, and confirm the first presentation on Windows. The [M1.1 design](../../openspec/changes/probe-panda-consumer/design.md#m11---package-and-first-frame) defines the first deliverable and its checks.
+**M1.1 and M1.2 are delivered.** The next implementation is M1.3: add CUDA to Vulkan rendering to the external Panda consumer. The [M1.3 design](../../openspec/changes/probe-panda-consumer/design.md#m13---cuda-to-vulkan-rendering) defines its deliverable and checks.
 
 ## Status definitions
 
@@ -25,9 +25,9 @@ M1.1 implementation and required checks are complete; its evidence is in review.
 
 | Milestone | Status | Dependency or next step |
 | --- | --- | --- |
-| [M1.1 - Panda package and first frame](../../openspec/changes/probe-panda-consumer/design.md#m11---package-and-first-frame) | In review | Builds and Windows runtime checks passed; evidence awaits acceptance. |
-| [M1.2 - Shaders, camera and ImGui](../../openspec/changes/probe-panda-consumer/design.md#m12---shaders-camera-and-imgui) | Ready | M1.1 builds and Windows runtime checks passed. |
-| [M1.3 - CUDA to Vulkan rendering](../../openspec/changes/probe-panda-consumer/design.md#m13---cuda-to-vulkan-rendering) | Waiting | M1.2 passes its build and visual checks. |
+| [M1.1 - Panda package and first frame](../../openspec/changes/probe-panda-consumer/design.md#m11---package-and-first-frame) | Done | Delivered and accepted; Windows and Linux builds and Windows runtime checks passed. |
+| [M1.2 - Shaders, camera and ImGui](../../openspec/changes/probe-panda-consumer/design.md#m12---shaders-camera-and-imgui) | Done | Delivered and accepted; Windows and Linux builds, shader, visual, camera, UI, manual input and close checks passed. |
+| [M1.3 - CUDA to Vulkan rendering](../../openspec/changes/probe-panda-consumer/design.md#m13---cuda-to-vulkan-rendering) | Ready | M1.2 is delivered and accepted; implement CUDA motion and external buffer handoff. |
 | [M1.4 - OpenCL feasibility](../../openspec/changes/evaluate-opencl/design.md) | Waiting | M1.3 provides the comparison baseline. Review the experimental pins before adding them. |
 | [M2 - Bamboo adoption in Drip](../../openspec/changes/adopt-bamboo/bamboo/M2-consumer-migration.md#m23-drip) | Planned | Review the handoff after Bamboo B25 qualification, a reviewed package revision and Panda migration. |
 | [M3.1 - Solver contract](../../openspec/changes/build-headless-solver/design.md#m31---contract-review) | Needs review | Settle the remaining public contract decisions. This review can run alongside M1. |
