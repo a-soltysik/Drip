@@ -1,17 +1,19 @@
 # Proposed Drip architecture
 
-[Product direction](vision.md) · [Evidence](development/audit.md) · [Approval and order](development/PLAN.md)
+[Product direction](vision.md) - [Approval and order](development/PLAN.md)
 
 The owner selected a shared time loop, runtime strategy selection, compiled registration, standalone library use and Panda as the priority integration. Operation names below illustrate responsibilities. No headers, ABI, third-party packages or buffer layouts are frozen by this document.
 
 ## Dependency direction
 
-```text
-Headless caller / alternate renderer ──► Drip solver ──► CUDA
-                                             ▲
-Optional application ──► Drip viewer adapter ─┘
-                               └──► Panda Core + Window + Tools
-                                    Panda Cuda for CUDA interop
+```mermaid
+flowchart LR
+    Headless["Headless caller / alternate renderer"] --> Solver["Drip solver"]
+    Solver --> Cuda["CUDA"]
+    Application["Optional application"] --> Adapter["Drip viewer adapter"]
+    Adapter --> Solver
+    Adapter --> Panda["Panda Core + Window + Tools"]
+    Adapter --> Interop["Panda Cuda for CUDA interop"]
 ```
 
 Headless execution requires no display, window, presentation, ImGui frame, render target or draw submission. Backend build dependencies are allowed. M3 must settle engine ownership and the lifetime of outputs for other consumers. Never require a renderer to allocate the canonical simulation state.
@@ -34,13 +36,13 @@ A typed scene distinguishes the computational domain, initial fluid fill region 
 
 The public solver boundary uses SI units for all dimensional inputs, settings and outputs, with GLM vector types for quantities such as positions and velocities. Application adapters convert other units before submitting inputs. Fallible operations and completion queries use `drip::Result<T>`, based on `std::expected<T, drip::Error>`. Pending and timeout are statuses. Operations that finish before returning use synchronous results. Operations that submit work for later completion use a Drip completion point.
 
-| Operation | Inputs → result | Invariant |
+| Operation | Inputs -> result | Invariant |
 | --- | --- | --- |
-| List choices | Strategy descriptors → IDs and compatible combinations | Stable selection keys, clear unknown-ID and duplicate-ID errors |
-| Create | Explicit initial particles or a typed scene, selected IDs, numerical settings and device → solver ready after synchronous setup or after an initialization completion point | Validate compatibility, units, capacity and device. Use a completion point if startup submits GPU work that can outlive the call. Each instance owns its state. In the scene path Drip generates particles in the specified fill region within the simulation domain. |
-| Submit steps or submit a simulation-time budget | Count or budget, optional step limit → Drip completion point → accepted steps, time advanced, remaining budget and status | Two public operations, one scheduling implementation. Acceptance of a submission precedes execution completion. Each instance accepts one active step submission at a time. The result is available without requesting a CPU snapshot. Never exceed a requested time bound. |
-| Observe | Requested fields → snapshot request with a Drip completion point → caller-owned CPU snapshot with count, units, step number and simulation time | Capture the final state of the submission active when the request is accepted, or the current completed state when idle. Poll or wait with a timeout. The resulting copy survives later steps and solver destruction. Initially expose positions and velocities from the end of the same completed step in the order of the initial particle state. Identify unavailable fields explicitly. |
-| Complete and release | Pending work → completion or diagnostic | Enqueue success is distinct from device completion. Completion points and uncollected requests borrow the originating instance. Shutdown finishes outstanding GPU work before releasing resources. Recreate an instance after a failed partial update. Delivered CPU snapshots remain valid. |
+| List choices | Strategy descriptors -> IDs and compatible combinations | Stable selection keys, clear unknown-ID and duplicate-ID errors |
+| Create | Explicit initial particles or a typed scene, selected IDs, numerical settings and device -> solver ready after synchronous setup or after an initialization completion point | Validate compatibility, units, capacity and device. Use a completion point if startup submits GPU work that can outlive the call. Each instance owns its state. In the scene path Drip generates particles in the specified fill region within the simulation domain. |
+| Submit steps or submit a simulation-time budget | Count or budget, optional step limit -> Drip completion point -> accepted steps, time advanced, remaining budget and status | Two public operations, one scheduling implementation. Acceptance of a submission precedes execution completion. Each instance accepts one active step submission at a time. The result is available without requesting a CPU snapshot. Never exceed a requested time bound. |
+| Observe | Requested fields -> snapshot request with a Drip completion point -> caller-owned CPU snapshot with count, units, step number and simulation time | Capture the final state of the submission active when the request is accepted, or the current completed state when idle. Poll or wait with a timeout. The resulting copy survives later steps and solver destruction. Initially expose positions and velocities from the end of the same completed step in the order of the initial particle state. Identify unavailable fields explicitly. |
+| Complete and release | Pending work -> completion or diagnostic | Enqueue success is distinct from device completion. Completion points and uncollected requests borrow the originating instance. Shutdown finishes outstanding GPU work before releasing resources. Recreate an instance after a failed partial update. Delivered CPU snapshots remain valid. |
 
 In M3.2 the solver manages its own CUDA stream. After M4, a CUDA-specific entry point may borrow a caller's stream and expose device views to a consumer on the same device. Keep these details out of the basic C++ call and keep Panda types out of both interfaces. A standalone caller can advance to completion without managing external graphics resources. A borrowed device view is invalidated by mutation or destruction. Order all device reads before that mutation, including asynchronous reads.
 
@@ -60,18 +62,25 @@ Keep an initial compatibility table with evidence for each supported pair. For e
 
 The reviewed example in Panda `examples/compute/main.cpp` uses `Window::runLoop`, updates the view and backend, then calls `renderer.beginFrame()`, `scope.render(view)` and checks presentation. Preserve that calling shape. The following is illustrative pseudocode, not a Panda or Drip API declaration.
 
-```text
-standalone                         Panda window callback
-create solver                      update camera and viewport
-advance by N physical steps        adapter.update(frame.deltaSeconds)
-request snapshot, wait, read      render current view and check presentation
+```mermaid
+flowchart LR
+    subgraph Standalone["Standalone"]
+        direction TB
+        Create["Create solver"] --> Advance["Advance by N physical steps"]
+        Advance --> Read["Request snapshot, wait, and read"]
+    end
+    subgraph Viewer["Panda window callback"]
+        direction TB
+        Update["Update camera and viewport"] --> Adapt["adapter.update(frame.deltaSeconds)"]
+        Adapt --> Render["Render current view and check presentation"]
+    end
 ```
 
 The application can construct the view once using the adapter's buffer. The adapter hides interop from the frame callback. The compute demo advances 512 independent fountain particles in one dispatch using frame delta. SPH needs a stable numerical dt, a variable number of kernels and method-private state. Do not copy the demo's age/lifetime fields into the solver.
 
 ### Conditional OpenCL path
 
-[M1.4](development/tasks/opencl.md) tests computation independently of rendering. If it succeeds, [P2](development/tasks/panda-opencl.md) adds an optional Panda::OpenCL adapter for device matching, external memory and synchronized ownership. Drip owns numerical kernels and algorithm dependencies. Keep OpenCL types out of Panda Core and the common solver interface. Successful headless execution does not establish that the driver can import and synchronize a Vulkan buffer.
+[M1.4](../openspec/changes/evaluate-opencl/design.md) tests computation independently of rendering. If it succeeds, [P2](../openspec/changes/evaluate-panda-opencl/design.md) adds an optional Panda::OpenCL adapter for device matching, external memory and synchronized ownership. Drip owns numerical kernels and algorithm dependencies. Keep OpenCL types out of Panda Core and the common solver interface. Successful headless execution does not establish that the driver can import and synchronize a Vulkan buffer.
 
 ### CUDA to Vulkan path
 
@@ -99,7 +108,7 @@ Run CUDA kernel unit tests on a real device with controlled inputs, explicit str
 
 ## Build boundaries
 
-The initial solver build uses native CMake targets and presets. During M2 adoption, the shared CMake repository supplies target warnings and format checking to Drip and Panda through a pinned CPM dependency. It has no runtime role. Window, shader generation and navigation belong to the viewer. A build containing both projects after migration must select one compatible shared package revision and isolate both projects' checks. See [M2](development/tasks/shared-cmake.md).
+The initial solver build uses native CMake targets and presets. During M2 adoption, the shared CMake repository supplies target warnings and format checking to Drip and Panda through a pinned CPM dependency. It has no runtime role. Window, shader generation and navigation belong to the viewer. A build containing both projects after migration must select one compatible shared package revision and isolate both projects' checks. See [M2](../openspec/changes/adopt-bamboo/design.md).
 
 ## Decisions reserved for review
 

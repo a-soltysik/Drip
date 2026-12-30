@@ -1,0 +1,13 @@
+schema: spec-driven
+
+context: |
+  Drip is a standalone SPH solver with an optional Panda viewer.
+  Use English for project artifacts. Follow docs/development/PLAN.md for milestone status and execution order.
+  Approval of a written specification is distinct from authorization to implement it.
+  Work on Panda and Bamboo belongs in their respective repositories. Drip tracks the handoffs and adoption evidence.
+
+rules:
+  specs:
+    - Use testable requirements and scenarios. Preserve open decisions and conditional capabilities in the design.
+  tasks:
+    - Record build, automated test and hardware evidence separately. A skipped probe remains pending.
