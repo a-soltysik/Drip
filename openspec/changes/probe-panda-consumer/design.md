@@ -123,7 +123,7 @@ Build both M1.1 presets from clean directories. Check that the generated header 
 
 ## M1.3 - CUDA to Vulkan rendering
 
-**Specification approved by the owner.** Implementation and verification remain pending.
+**Specification approved by the owner.** M1.3 was implemented, its required verification passed, and the owner accepted it on 2026-12-30.
 
 **Prerequisite for execution.** M1.2 passed both builds and its Windows checks. Keep the 512 records, sphere shaders, camera, statistics and manual close. CUDA writes the buffer read by Panda's Vulkan graphics pipeline. No Vulkan compute shader, second compute backend, SPH, benchmark or production adapter. M4 owns the CUDA stream comparison.
 
@@ -155,7 +155,26 @@ References at the pinned version include `examples/compute/cuda/CudaBackend.cpp`
 3. During verification temporarily freeze phase at 0 and pi/2. Copy the updated records once per frozen case on the callback stream into host storage retained through completion. Wait for successful reacquisition and completion outside the callback. Compare all y values with a CPU reference within 10^-5 m and check other fields unchanged. This measures CUDA output. Visual checks exercise the Vulkan consumer. Do not claim a raw Vulkan readback.
 4. Restore the moving wave, remove temporary instrumentation and repeat a normal run of each path. Preserve the results after M2. Production tests for numerical methods and renderer-independent data access belong to later tasks.
 
-**Evidence** - API and example review only. No Drip consumer build or GPU result yet.
+**Evidence (2026-12-30)**
+
+- Built `drip_panda_probe` with the Windows static and CUDA presets and with both Linux presets in Ubuntu WSL. Windows used Visual Studio 2026 Developer Command Prompt 18.11.3, MSVC 19.51.36260.0, CMake 4.4.2 and Ninja 1.13.2. Linux used GCC 16.0.1, CMake 4.2.3 and Ninja 1.13.2. Both CUDA configurations used NVIDIA CUDA Toolkit 13.4.92 and `CMAKE_CUDA_ARCHITECTURES=75`. Panda resolved to `2029cdd16ebe4446b3452bcecdcd090cd24ee030`; GLM 1.0.3, GLFW 3.4 and ImGui 1.93.1 were resolved.
+- The Windows static cache has `DRIP_PROBE_CUDA=OFF` and `PANDA_BUILD_CUDA=OFF`, with no CUDA compiler or toolkit discovery. Both CUDA caches have `DRIP_PROBE_CUDA=ON` and `PANDA_BUILD_CUDA=ON`. The existing `build/windows-msvc-release` cache contained an MSYS archiver entry, so the Windows static build used a fresh `build/m13-windows-static` directory with the Windows preset and the MSVC `link.exe` and `lib.exe` paths.
+- Successful configure and build commands (run in an x64 MSVC developer environment for Windows and the repository root in Ubuntu WSL for Linux):
+
+```text
+cmake --preset windows-msvc-release -B build/m13-windows-static -DCMAKE_LINKER="C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/link.exe" -DCMAKE_AR="C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/lib.exe"
+cmake --build build/m13-windows-static --target drip_panda_probe
+cmake --preset windows-msvc-cuda-release -DCMAKE_LINKER="C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/link.exe" -DCMAKE_AR="C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/lib.exe"
+cmake --build --preset windows-msvc-cuda-release --target drip_panda_probe
+cmake --preset linux-gcc-release
+cmake --build --preset linux-gcc-release --target drip_panda_probe
+cmake --preset linux-gcc-cuda-release
+cmake --build --preset linux-gcc-cuda-release --target drip_panda_probe
+```
+
+- Windows runtime on NVIDIA GeForce RTX 4070 Ti, driver 617.14: the static build showed the unchanged lattice across a 1.5 s observation. The CUDA run emitted `FIRST_FRAME_PRESENTED`, showed 512 particles and an updating FPS, and visibly displaced the lattice. W and E moved the camera. Maximizing to 3440 x 1440 and restoring to 1280 x 720 resumed rendering; minimizing and restoring also resumed rendering. A title-bar close ended the visible run, and a separate normal window-close run returned exit code 0. Linux runtime was not required and was not run.
+- Temporary frozen-phase checks copied all 512 records on the callback stream, reacquired the buffer and waited for completion before comparison. Phases 0 and pi/2 both passed against the CPU reference within 10^-5 m. X, Z, radius and color fields matched their initial values exactly. The temporary readback code was removed and the production build was repeated.
+- With `CUDA_VISIBLE_DEVICES=-1`, the CUDA build reported no usable CUDA device and exited 1 without static fallback. A temporary callback error injection exercised the error path: the code reacquired the buffer, reported the CUDA callback error, did not present a frame and exited 1. Release and Vulkan acquire manager failures were not separately fault-injected. MSVC emitted warnings C4530 in pinned Panda sources and C4702 in Panda's diagnostic header; both builds linked successfully. WSL/GCC emitted the existing Vulkan-Hpp `-Wnull-dereference` warning in Panda's `InstanceCreation.cpp`; both builds linked successfully.
 
 ## M1 phase acceptance
 
@@ -163,4 +182,4 @@ References at the pinned version include `examples/compute/cuda/CudaBackend.cpp`
 - Separately document a presented frame, resize, minimize/restore, close, input capture and a CUDA handoff where supported. Missing hardware keeps that check open.
 - Document gaps as Panda changes or consumer choices. Review any public helper change and replacement pin before M2. A local workaround is not package acceptance.
 
-**Current evidence** - M1.1 and M1.2 were delivered and accepted on 2026-12-30. M1.3 CUDA handoff checks remain pending.
+**Current evidence** - M1.1, M1.2 and M1.3 were delivered and accepted on 2026-12-30. M1.3 builds, frozen-phase record checks, unavailable-device and callback-error checks, and Windows GPU interaction passed on 2026-12-30. Separate Vulkan release/acquire manager fault injection was not run and remains recorded as a verification limit.

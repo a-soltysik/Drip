@@ -23,6 +23,22 @@
         "CMAKE_BUILD_TYPE": "Release",
         "CMAKE_CXX_COMPILER": "g++"
       }
+    },
+    {
+      "name": "windows-msvc-cuda-release",
+      "inherits": "windows-msvc-release",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "DRIP_PROBE_CUDA": "ON"
+      }
+    },
+    {
+      "name": "linux-gcc-cuda-release",
+      "inherits": "linux-gcc-release",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "DRIP_PROBE_CUDA": "ON"
+      }
     }
   ],
   "buildPresets": [
@@ -34,6 +50,16 @@
     {
       "name": "linux-gcc-release",
       "configurePreset": "linux-gcc-release",
+      "targets": ["drip_panda_probe"]
+    },
+    {
+      "name": "windows-msvc-cuda-release",
+      "configurePreset": "windows-msvc-cuda-release",
+      "targets": ["drip_panda_probe"]
+    },
+    {
+      "name": "linux-gcc-cuda-release",
+      "configurePreset": "linux-gcc-cuda-release",
       "targets": ["drip_panda_probe"]
     }
   ]

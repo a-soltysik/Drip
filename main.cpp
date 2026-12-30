@@ -8,12 +8,14 @@
 #include <cstdlib>
 #include <drip/probe/ShaderResources.hpp>
 #include <exception>
+#include <expected>
 #include <glm/ext/matrix_float4x4.hpp>
 #include <glm/ext/vector_float3.hpp>
 #include <glm/ext/vector_float4.hpp>
 #include <glm/gtc/matrix_inverse.hpp>
 #include <iostream>
 #include <panda/Engine.hpp>
+#include <panda/EngineOptions.hpp>
 #include <panda/Error.hpp>
 #include <panda/math/Transform.hpp>
 #include <panda/rendering/Camera.hpp>
@@ -31,14 +33,21 @@
 #include <utility>
 #include <vector>
 
+#include "Particle.hpp"
+
+#if DRIP_PROBE_CUDA
+#    include <cmath>
+#    include <numbers>
+#    include <panda/cuda/Cuda.hpp>
+#    include <panda/cuda/Session.hpp>
+#    include <panda/interop/ExternalBuffer.hpp>
+#    include <string>
+
+#    include "cuda/WaveCudaBoundary.hpp"
+#endif
+
 namespace
 {
-struct alignas(16) Particle
-{
-    glm::vec4 positionRadius;
-    glm::vec4 color;
-};
-
 struct alignas(16) CameraParameters
 {
     glm::mat4 viewProjection;
@@ -46,17 +55,14 @@ struct alignas(16) CameraParameters
     glm::vec4 cameraPosition;
 };
 
-static_assert(offsetof(Particle, positionRadius) == 0U);
-static_assert(offsetof(Particle, color) == 16U);
-static_assert(sizeof(Particle) == 32U);
 static_assert(offsetof(CameraParameters, viewProjection) == 0U);
 static_assert(offsetof(CameraParameters, inverseViewProjection) == 64U);
 static_assert(offsetof(CameraParameters, cameraPosition) == 128U);
 static_assert(sizeof(CameraParameters) == 144U);
 
-auto createParticles() -> std::array<Particle, 512>
+auto createParticles() -> std::array<Particle, particleCount>
 {
-    auto particles = std::array<Particle, 512> {};
+    auto particles = std::array<Particle, particleCount> {};
     for (auto z = std::uint32_t {}; z < 8U; ++z)
     {
         for (auto y = std::uint32_t {}; y < 8U; ++y)
@@ -109,8 +115,11 @@ auto main() -> int
         }
         auto window = std::move(*windowResult);
 
-        auto engineResult =
-            panda::Engine::createWithSurface(window, {.applicationName = "Drip Panda Probe", .enableImGui = true});
+        auto engineOptions = panda::EngineOptions {.applicationName = "Drip Panda Probe", .enableImGui = true};
+#if DRIP_PROBE_CUDA
+        engineOptions.externalMemorySupport = panda::EngineOptions::ExternalMemorySupport::Optional;
+#endif
+        auto engineResult = panda::Engine::createWithSurface(window, engineOptions);
         if (!engineResult)
         {
             reportError("Create engine", engineResult.error());
@@ -127,6 +136,18 @@ auto main() -> int
             std::cerr << "Create engine: ImGui is not enabled\n";
             return EXIT_FAILURE;
         }
+#if DRIP_PROBE_CUDA
+        if (!engine.getFeatures().externalMemoryExportEnabled)
+        {
+            std::cerr << "Create engine: external memory export is not enabled\n";
+            return EXIT_FAILURE;
+        }
+        if (!engine.getFeatures().externalSemaphoreExportEnabled)
+        {
+            std::cerr << "Create engine: external semaphore export is not enabled\n";
+            return EXIT_FAILURE;
+        }
+#endif
 
         const auto vertexShader = drip::probe::findShader("particles.vert");
         const auto fragmentShader = drip::probe::findShader("particles.frag");
@@ -149,7 +170,48 @@ auto main() -> int
         auto program = std::move(*programResult);
 
         const auto particles = createParticles();
-        const auto particleCount = static_cast<std::uint32_t>(particles.size());
+        const auto submittedParticleCount = static_cast<std::uint32_t>(particles.size());
+#if DRIP_PROBE_CUDA
+        const auto availabilityResult = panda::cuda::queryAvailability();
+        if (!availabilityResult)
+        {
+            reportError("Query CUDA availability", availabilityResult.error());
+            return EXIT_FAILURE;
+        }
+        if (*availabilityResult != panda::cuda::Availability::Available)
+        {
+            std::cerr << "Query CUDA availability: no usable CUDA driver or device is available\n";
+            return EXIT_FAILURE;
+        }
+        auto sessionResult = panda::cuda::Session::create(engine.getDeviceInfo().deviceUuid);
+        if (!sessionResult)
+        {
+            reportError("Create matching CUDA session", sessionResult.error());
+            return EXIT_FAILURE;
+        }
+        auto session = std::move(*sessionResult);
+        auto externalBufferResult = engine.getExternalBufferManager().createBuffer(
+            {.sizeBytes = sizeof(particles),
+             .usage = panda::resources::BufferUsage::Storage | panda::resources::BufferUsage::TransferDestination});
+        if (!externalBufferResult)
+        {
+            reportError("Create shared particle buffer", externalBufferResult.error());
+            return EXIT_FAILURE;
+        }
+        if (!externalBufferResult->hasSemaphore())
+        {
+            std::cerr << "Create shared particle buffer: external timeline semaphore is unavailable\n";
+            return EXIT_FAILURE;
+        }
+        auto sharedBufferResult = session.importBuffer(std::move(*externalBufferResult));
+        if (!sharedBufferResult)
+        {
+            reportError("Import particle buffer into CUDA", sharedBufferResult.error());
+            return EXIT_FAILURE;
+        }
+        auto sharedParticleBuffer = std::move(*sharedBufferResult);
+        const auto particleBuffer = sharedParticleBuffer.getBuffer();
+#else
         auto bufferResult = engine.getResourceManager().createBuffer(
             {.sizeBytes = sizeof(particles),
              .usage = panda::resources::BufferUsage::Storage | panda::resources::BufferUsage::TransferDestination});
@@ -159,6 +221,7 @@ auto main() -> int
             return EXIT_FAILURE;
         }
         auto particleBuffer = std::move(*bufferResult);
+#endif
         auto upload = engine.getSubmissionManager().createUploadBatch();
         const auto writeResult = upload.write(particleBuffer, 0, std::as_bytes(std::span {particles}));
         if (!writeResult)
@@ -175,6 +238,9 @@ auto main() -> int
 
         auto pose = panda::math::Transform {};
         pose.position = {0.0F, 0.0F, 4.0F};
+#if DRIP_PROBE_CUDA
+        auto activeElapsedSeconds = 0.0;
+#endif
         auto firstFramePresented = false;
         auto failed = false;
         const auto fail = [&](const char* operation, const panda::Error& error) {
@@ -196,6 +262,51 @@ auto main() -> int
                 return panda::window::Window::LoopAction::WaitForEvents;
             }
 
+#if DRIP_PROBE_CUDA
+            constexpr auto pi = std::numbers::pi_v<double>;
+            const auto phase = static_cast<float>(std::fmod(activeElapsedSeconds * pi, 2.0 * pi));
+            activeElapsedSeconds += frameInfo.deltaSeconds;
+            auto& externalBuffers = engine.getExternalBufferManager();
+            auto releaseResult = externalBuffers.releaseToExternal(particleBuffer);
+            if (!releaseResult)
+            {
+                return fail("Release particle buffer to CUDA", releaseResult.error());
+            }
+            auto submissionResult = sharedParticleBuffer.submitWork(
+                *releaseResult,
+                [phase](cudaStream_t stream, std::byte* pointer, std::uint64_t size) -> panda::Result<void> {
+                    const auto status = enqueueWave(stream, pointer, size, phase);
+                    if (status != 0)
+                    {
+                        return std::unexpected {
+                            panda::makeError(panda::ErrorCode::BackendFailure,
+                                             "CUDA wave update failed with status " + std::to_string(status))};
+                    }
+                    return {};
+                });
+            if (!submissionResult)
+            {
+                return fail("Submit CUDA wave update", submissionResult.error());
+            }
+            const auto acquireResult = externalBuffers.acquireFromExternal(*releaseResult);
+            auto handoffFailed = false;
+            if (!acquireResult)
+            {
+                reportError("Reacquire particle buffer for Vulkan", acquireResult.error());
+                handoffFailed = true;
+            }
+            if (!submissionResult->workResult)
+            {
+                reportError("Queue CUDA wave update", submissionResult->workResult.error());
+                handoffFailed = true;
+            }
+            if (handoffFailed)
+            {
+                failed = true;
+                return panda::window::Window::LoopAction::Stop;
+            }
+#endif
+
             auto scope = renderer.beginFrame();
             if (!scope)
             {
@@ -205,7 +316,7 @@ auto main() -> int
             ImGui::SetCurrentContext(&scope->getImGuiContext());
             if (ImGui::Begin("Statistics"))
             {
-                ImGui::Text("Particles: %u", particleCount);
+                ImGui::Text("Particles: %u", submittedParticleCount);
                 ImGui::Text("FPS: %.1f", static_cast<double>(ImGui::GetIO().Framerate));
             }
             ImGui::End();
@@ -254,7 +365,7 @@ auto main() -> int
                                  panda::rendering::ShaderUniformBlock {
                                      .bytes = std::vector(cameraBytes.begin(), cameraBytes.end())}}}},
                      .vertexCount = 6U,
-                     .instanceCount = particleCount}}};
+                     .instanceCount = submittedParticleCount}}};
 
             const auto frame = scope->render(view);
             if (!frame)
