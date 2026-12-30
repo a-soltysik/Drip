@@ -12,7 +12,7 @@
 
 ## M1.1 - Package and first frame
 
-**Specification approved by the owner.** Implementation and verification remain pending.
+**Specification approved by the owner.** The consumer implementation and required Windows/Linux builds and Windows runtime checks are complete. Evidence awaits acceptance.
 
 **Conditional decision.** If the pinned Panda revision cannot support the verified case through its public API, report the smallest reproducer and bring any pin change or Panda work to the owner before expanding the task.
 
@@ -59,7 +59,15 @@ cmake --build --preset linux-gcc-release --target drip_panda_probe
 - On Windows verify the marker once, a responsive empty window that stays open, resize, minimize, restore, continued presentation and manual close with exit code 0. Record GPU, driver and any diagnostic. No time-based success, no screenshot substitute for a successful submission. If no interactive desktop is available, mark the run pending.
 - Report each platform and the interactive run separately. Include commit, exact commands, exit codes, marker and any failed check. Keep build artifacts out of Git. Do not start M1.2 as part of this assignment.
 
-**Evidence** - tag verified during planning. No configure, build or runtime trial yet.
+**Evidence (2026-12-30)**
+
+- The Panda `v1.0.0` tag and `master` resolve to `2029cdd16ebe4446b3452bcecdcd090cd24ee030`. CPM 0.43.1 downloaded from its release asset and matched SHA256 `1c40fc102ce9625d7de7eb14f541cab30cc3138dca627f0b0ec40293ce6c2934`.
+- Windows x64/MSVC 19.51.36260.0, CMake 4.4.2, Ninja 1.13.2, Vulkan SDK 1.4.341.1, glslc 2026.1, SPIRV-Tools 2026.1 and Python 3.11.15: `cmake --preset windows-msvc-release` and `cmake --build --preset windows-msvc-release --target drip_panda_probe` passed (exit code 0). Cache confirms only Engine and Window enabled; tools, CUDA, scene, import, physics, examples, tests, benchmarks, docs, analysis and format checks are off. Resolved GLM 1.0.3, GLFW 3.4 and ImGui 1.93.1. GPU: NVIDIA GeForce RTX 4070 Ti, driver 617.14.
+- Ubuntu WSL/GCC 16.0.1, CMake 4.2.3, Ninja 1.13.2, Vulkan 1.4.341, glslc 2026.1, SPIRV-Tools 2026.1 and Python 3.14.4: `cmake --preset linux-gcc-release` and `cmake --build --preset linux-gcc-release --target drip_panda_probe` passed (exit code 0). GCC reported one `-Wnull-dereference` warning in the system Vulkan-Hpp `DebugUtilsMessengerEXT` destructor while compiling pinned Panda `InstanceCreation.cpp`; linking succeeded.
+- Windows runtime: `& .\build\windows-msvc-release\drip_panda_probe.exe` emitted `FIRST_FRAME_PRESENTED` but later returned code 1 without a diagnostic in that non-interactive process session. The visible-desktop acceptance run showed the empty window, remained usable through maximize/restore and minimize/reactivate, and closed on X. A Windows process-handle monitor recorded exit code 0.
+- Windows startup failure: `$env:VK_DRIVER_FILES='C:\DripProbeMissing\no-vulkan-driver.json'; & .\build\windows-msvc-release\drip_panda_probe.exe` printed `Create engine: GLFW failed without an error description` and returned code 1.
+- Linux runtime was not required and was not run.
+- The first Windows configure attempt used a nonexistent CPM release asset filename and failed with HTTP 404. The URL was corrected to the official `CPM.cmake` release asset; the configure and build above passed with the required SHA256.
 
 ## M1.2 - Shaders, camera and ImGui
 
@@ -148,4 +156,4 @@ References at the pinned version include `examples/compute/cuda/CudaBackend.cpp`
 - Separately document a presented frame, resize, minimize/restore, close, input capture and a CUDA handoff where supported. Missing hardware keeps that check open.
 - Document gaps as Panda changes or consumer choices. Review any public helper change and replacement pin before M2. A local workaround is not package acceptance.
 
-**Current evidence** - Panda's source package and in-tree `examples/compute` demonstrate the intended structure. External builds and device results pending.
+**Current evidence** - M1.1 builds and Windows lifecycle/error checks passed. M1.2 sphere rendering and camera/UI verification and M1.3 CUDA handoff checks remain pending.

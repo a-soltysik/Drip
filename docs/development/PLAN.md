@@ -4,7 +4,7 @@
 
 ## Current status
 
-The remake starts with a documentation-only repository. No remake milestone has started implementation.
+M1.1 implementation and required checks are complete; its evidence is in review.
 
 **First implementation: M1.1.** Build a minimal external Panda consumer against the pinned package, verify the approved Windows and Linux builds, and confirm the first presentation on Windows. The [M1.1 design](../../openspec/changes/probe-panda-consumer/design.md#m11---package-and-first-frame) defines the first deliverable and its checks.
 
@@ -25,8 +25,8 @@ The remake starts with a documentation-only repository. No remake milestone has 
 
 | Milestone | Status | Dependency or next step |
 | --- | --- | --- |
-| [M1.1 - Panda package and first frame](../../openspec/changes/probe-panda-consumer/design.md#m11---package-and-first-frame) | Ready | First implementation. |
-| [M1.2 - Shaders, camera and ImGui](../../openspec/changes/probe-panda-consumer/design.md#m12---shaders-camera-and-imgui) | Waiting | M1.1 passes its build and runtime checks. |
+| [M1.1 - Panda package and first frame](../../openspec/changes/probe-panda-consumer/design.md#m11---package-and-first-frame) | In review | Builds and Windows runtime checks passed; evidence awaits acceptance. |
+| [M1.2 - Shaders, camera and ImGui](../../openspec/changes/probe-panda-consumer/design.md#m12---shaders-camera-and-imgui) | Ready | M1.1 builds and Windows runtime checks passed. |
 | [M1.3 - CUDA to Vulkan rendering](../../openspec/changes/probe-panda-consumer/design.md#m13---cuda-to-vulkan-rendering) | Waiting | M1.2 passes its build and visual checks. |
 | [M1.4 - OpenCL feasibility](../../openspec/changes/evaluate-opencl/design.md) | Waiting | M1.3 provides the comparison baseline. Review the experimental pins before adding them. |
 | [M2 - Bamboo adoption in Drip](../../openspec/changes/adopt-bamboo/bamboo/M2-consumer-migration.md#m23-drip) | Planned | Review the handoff after Bamboo B25 qualification, a reviewed package revision and Panda migration. |
