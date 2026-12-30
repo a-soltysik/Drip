@@ -15,7 +15,7 @@ get_directory_property(_parent_compile_options COMPILE_OPTIONS)
 
 set(PANDA_BUILD_ENGINE ON CACHE BOOL "" FORCE)
 set(PANDA_BUILD_WINDOW ON CACHE BOOL "" FORCE)
-set(PANDA_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
+set(PANDA_BUILD_TOOLS ON CACHE BOOL "" FORCE)
 set(PANDA_BUILD_CUDA OFF CACHE BOOL "" FORCE)
 set(PANDA_BUILD_SCENE OFF CACHE BOOL "" FORCE)
 set(PANDA_BUILD_SCENE_IO OFF CACHE BOOL "" FORCE)
@@ -47,4 +47,8 @@ if(NOT "${_current_cxx_flags}" STREQUAL "${_parent_cxx_flags}" OR
 endif()
 
 add_executable(drip_panda_probe main.cpp)
-target_link_libraries(drip_panda_probe PRIVATE Panda::Core Panda::Window)
+target_link_libraries(drip_panda_probe PRIVATE Panda::Core Panda::Tools Panda::Window)
+panda_add_shaders(drip_panda_probe
+    NAMESPACE drip::probe
+    SOURCE_ROOT shaders
+    SOURCES particles.vert particles.frag)

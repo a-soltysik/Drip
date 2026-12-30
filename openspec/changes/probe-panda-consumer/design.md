@@ -12,7 +12,7 @@
 
 ## M1.1 - Package and first frame
 
-**Specification approved by the owner.** The consumer implementation and required Windows/Linux builds and Windows runtime checks are complete. Evidence awaits acceptance.
+**Specification approved by the owner.** M1.1 is delivered and accepted. The consumer implementation and required Windows/Linux builds and Windows runtime checks are complete.
 
 **Conditional decision.** If the pinned Panda revision cannot support the verified case through its public API, report the smallest reproducer and bring any pin change or Panda work to the owner before expanding the task.
 
@@ -71,7 +71,7 @@ cmake --build --preset linux-gcc-release --target drip_panda_probe
 
 ## M1.2 - Shaders, camera and ImGui
 
-**Specification approved by the owner.** Implementation and verification remain pending.
+**Specification approved by the owner.** M1.2 is delivered and accepted. The static scene, shader build checks, depth fixture, camera movement, panel movement, wide/tall framebuffer checks, physical right-drag behavior and close lifecycle are verified.
 
 **Prerequisite for execution.** M1.1 has passed both builds and its Windows run. Extend the same target, presets and loop. Retain the first-presentation check, failure handling and manual close. Replace the empty view. Keep CUDA, Scene, Import and Physics disabled.
 
@@ -112,7 +112,14 @@ Build both M1.1 presets from clean directories. Check that the generated header 
 2. For a temporary depth fixture substitute two spheres of radius 0.20 at (-0.12, 0, 0) and (+0.12, 0, 0), red and blue respectively. Keep the initial camera. In the overlap, the left side must show red and the right side blue. Reverse the record order and compare again. Except for equal-depth seam pixels the result must be unchanged. Record both views. This catches center-plane depth even when the ordinary lattice looks correct.
 3. Restore the 512-particle fixture, rebuild both presets and rerun the normal Windows case. Keep the M1.1 checks. Report shader build tests, visual depth, camera, ImGui and lifecycle results separately. If a public Panda contract blocks an acceptance check, record the exact failure and request review. No disk-only fallback or permanent fixture switch.
 
-**Evidence** - design checked against the pinned Panda sources only. GPU and build checks pending.
+**Evidence (2026-12-30)**
+
+- Windows x64/MSVC 19.51.36260.0, Visual Studio CMake 4.3.1-msvc1, Ninja 1.13.2, Vulkan SDK 1.4.341.1, glslc/SPIRV-Tools 2026.1 and Python 3.11.15: configured a fresh `build/m12-windows-vs-cmake-release` with `windows-msvc-release` and built `drip_panda_probe` successfully. The cache has Engine, Tools and Window enabled; CUDA, Scene, Scene IO, Import, Physics, examples, tests, benchmarks, docs and analysis are off. Panda is pinned to `2029cdd16ebe4446b3452bcecdcd090cd24ee030`; resolved GLM 1.0.3, GLFW 3.4, ImGui 1.93.1 and stb 1.18.
+- Ubuntu WSL/GCC 16.0.1, CMake 4.2.3, Ninja 1.13.2, Vulkan 1.4.341, glslc/SPIRV-Tools 2026.1 and Python 3.14.4: configured a fresh `build/m12-linux-gcc-release` with `linux-gcc-release` and built `drip_panda_probe` successfully. The cache confirms the same Panda component selection. GCC emitted one `-Wnull-dereference` warning in the system Vulkan-Hpp `DebugUtilsMessengerEXT` destructor in pinned Panda `InstanceCreation.cpp`; linking passed.
+- Shader dependency check: changed the included `lighting.glsl` ambient constant from 0.20 to 0.45 and rebuilt both targets without reconfiguring. Both regenerated `particles.frag.spv` and `ShaderResources.hpp`; the brighter shading was visible on Windows. A temporary `this is invalid;` line in the include made the Windows build fail in `glslc` with a reserved-word diagnostic. After restoring the include, both builds passed, and the next unchanged builds reported `ninja: no work to do`.
+- Windows runtime on NVIDIA GeForce RTX 4070 Ti, driver 617.14: the first successful frame emitted `FIRST_FRAME_PRESENTED`; the panel showed 512 particles and an updating FPS. W moved toward the fixture and E moved the camera upward. The panel moved with a title-bar drag. Minimize/restore resumed rendering. Temporary `Window::setSize` runs at 1600 x 600 and 900 x 1100 showed round spheres at both aspects. A process handle reported exit code 0 after a normal title-bar close. The normal view and the temporary depth fixture ran on the Windows GPU.
+- Depth fixture: at the default camera, the two overlapping radius-0.20 spheres showed red on the left and blue on the right. Reversing the record order left the view unchanged outside the equal-depth seam. Saved both views as [first order](evidence/m12-depth-order-a.jpg) and [reversed order](evidence/m12-depth-order-b.jpg). Saved the 512-sphere [default view](evidence/m12-default.jpg), a temporary-pose [oblique view](evidence/m12-oblique.jpg), and the [wide](evidence/m12-wide-frame.jpg) and [tall](evidence/m12-tall-frame.jpg) framebuffer views.
+- The temporary camera pose, framebuffer sizes, depth records and input instrumentation were restored; the final 512-particle source rebuilt on both platforms. An active-frame ImGui test injected right-button state and horizontal mouse delta, confirming rotation when `WantCaptureMouse` was false and capture over the `Statistics` window. The owner manually confirmed on 2026-12-30 that physical right-drag rotates the camera outside the panel and is captured over the panel. Linux runtime was not required and was not run.
 
 ## M1.3 - CUDA to Vulkan rendering
 
@@ -156,4 +163,4 @@ References at the pinned version include `examples/compute/cuda/CudaBackend.cpp`
 - Separately document a presented frame, resize, minimize/restore, close, input capture and a CUDA handoff where supported. Missing hardware keeps that check open.
 - Document gaps as Panda changes or consumer choices. Review any public helper change and replacement pin before M2. A local workaround is not package acceptance.
 
-**Current evidence** - M1.1 builds and Windows lifecycle/error checks passed. M1.2 sphere rendering and camera/UI verification and M1.3 CUDA handoff checks remain pending.
+**Current evidence** - M1.1 and M1.2 were delivered and accepted on 2026-12-30. M1.3 CUDA handoff checks remain pending.
